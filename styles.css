@@ -117,7 +117,6 @@ a{color:inherit;text-decoration:none}
 .first-visit-offer li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.88rem;padding:4px 0}
 .first-visit-offer strong{white-space:nowrap}
 .hero-actions.first-visit-actions{margin:14px 0 30px;gap:10px}
-.gift-visit-strip{padding:20px 0;background:var(--bg-deep);text-align:center}
 @media(max-width:600px){
   .hero:has(.first-visit-offer){align-items:flex-start;min-height:auto}
   .hero-content:has(.first-visit-offer){padding-top:76px;padding-bottom:36px}
