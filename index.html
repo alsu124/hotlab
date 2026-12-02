@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/hero.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.min.css?v=7" />
+  <link rel="stylesheet" href="styles.min.css?v=8" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -253,10 +253,18 @@
     <div class="container hero-content">
       <p class="hero-kicker">Твои тренировки ещё никогда не были такими красивыми</p>
       <h1 class="hero-title">HOT LAB<span class="hero-h1-sub">Студия пилатеса и горячих тренировок в Казани</span></h1>
-      <div class="hero-actions">
-        <a href="https://n1938413.yclients.com" target="_blank" rel="noopener" onclick="ym(111681952,'reachGoal','click_zapisatsya');ym(609504827,'reachGoal','click_zapisatsya')" class="btn btn-solid">Записаться <span class="arrow">→</span></a>
-        <a href="#contact" class="btn btn-outline">Связаться с нами</a>
-        <a href="podarochnyy-sertifikat.html" class="btn btn-outline">Оформить подарочный сертификат</a>
+      <div class="first-visit-offer">
+        <h2>Первое занятие в HOT LAB от 800 ₽</h2>
+        <p>Выберите формат для знакомства со студией.</p>
+        <ul>
+          <li><span>Холодная тренировка</span><strong>800 ₽</strong></li>
+          <li><span>Горячая тренировка 36°</span><strong>1 300 ₽</strong></li>
+          <li><span>Пилатес на реформере</span><strong>1 600 ₽</strong></li>
+        </ul>
+      </div>
+      <div class="hero-actions first-visit-actions">
+        <button type="button" class="btn btn-solid" data-open-trial>Записаться на пробную тренировку <span class="arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-outline" data-open-feedback>Помогите выбрать</button>
       </div>
       <div class="hero-facts">
         <div class="fact">
@@ -275,6 +283,12 @@
       </div>
     </div>
     <span class="scroll-line" aria-hidden="true"></span>
+  </section>
+
+  <section class="gift-visit-strip" aria-label="Подарочный сертификат">
+    <div class="container">
+      <a href="podarochnyy-sertifikat.html" class="btn btn-outline">Оформить подарочный сертификат</a>
+    </div>
   </section>
 
   <!-- ===================== THIRD PLACE ===================== -->
@@ -757,7 +771,7 @@
             <p>С актуальным расписанием вы можете ознакомиться в модуле онлайн-записи.</p>
             <p>Если у вас возникнут вопросы — наш администратор с радостью проконсультирует, подберёт удобное время и формат тренировок именно для вас.</p>
           </div>
-          <a href="https://n1938413.yclients.com" target="_blank" rel="noopener" onclick="ym(111681952,'reachGoal','click_zapisatsya');ym(609504827,'reachGoal','click_zapisatsya')" class="sp-cta">
+          <a href="https://n1938413.yclients.ru/" target="_blank" rel="noopener" data-yclients-click class="sp-cta">
             <span class="sp-cta-icon">🗓</span>
             <span class="sp-cta-text">Перейти к онлайн-записи →</span>
             <span class="sp-cta-sub">удобно • быстро • актуально</span>
@@ -809,7 +823,7 @@
       <form class="cta-form" id="ctaForm">
         <input type="text" name="name" placeholder="Ваше имя" required />
         <input type="tel" name="phone" placeholder="Телефон" required />
-        <button type="submit" class="btn btn-solid" onclick="ym(111681952,'reachGoal','click_zapisatsya');ym(609504827,'reachGoal','click_zapisatsya')">Записаться <span class="arrow">→</span></button>
+        <button type="submit" class="btn btn-solid">Записаться <span class="arrow">→</span></button>
         <label class="cta-consent">
           <input type="checkbox" name="consent" required />
           <span>Я согласен(на) на <a href="soglasie-na-obrabotku-pdn.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
@@ -943,6 +957,44 @@
     </a>
   </div>
 
-  <script src="script.min.js"></script>
+  <dialog id="trialDialog" class="popup-modal first-visit-dialog" aria-labelledby="trialDialogTitle">
+    <button type="button" class="popup-close" aria-label="Закрыть" data-close-dialog>×</button>
+    <h2 id="trialDialogTitle" class="popup-title">Выберите пробную тренировку</h2>
+    <form id="trialChoice" class="popup-form">
+      <fieldset class="trial-options" aria-label="Формат тренировки">
+        <label><input type="radio" name="format" value="Холодная тренировка" required /> <span>Холодная тренировка</span><strong>800 ₽</strong></label>
+        <label><input type="radio" name="format" value="Горячая тренировка" /> <span>Горячая тренировка 36°</span><strong>1 300 ₽</strong></label>
+        <label><input type="radio" name="format" value="Реформер" /> <span>Пилатес на реформере</span><strong>1 600 ₽</strong></label>
+      </fieldset>
+      <p id="trialHint" class="trial-hint" aria-live="polite">Выберите формат, чтобы узнать, что искать в расписании YCLIENTS.</p>
+      <button type="submit" class="btn btn-solid">Перейти к записи</button>
+      <button type="button" class="btn btn-outline" data-open-feedback>Помогите выбрать</button>
+    </form>
+  </dialog>
+
+  <dialog id="feedbackDialog" class="popup-modal first-visit-dialog" aria-labelledby="feedbackDialogTitle">
+    <button type="button" class="popup-close" aria-label="Закрыть" data-close-dialog>×</button>
+    <h2 id="feedbackDialogTitle" class="popup-title">Поможем выбрать первую тренировку</h2>
+    <p class="popup-text">Оставьте телефон. Администратор HOT LAB расскажет о форматах и поможет подобрать удобное время.</p>
+    <form id="firstVisitForm" class="popup-form">
+      <input type="text" name="name" aria-label="Ваше имя" placeholder="Ваше имя" autocomplete="name" maxlength="100" required />
+      <input type="tel" name="phone" aria-label="Телефон" placeholder="Телефон" autocomplete="tel" maxlength="25" required />
+      <label class="trial-format">Что хотите попробовать?
+        <select name="format">
+          <option value="">Выберите формат</option>
+          <option>Холодная тренировка</option>
+          <option>Горячая тренировка</option>
+          <option>Реформер</option>
+          <option>Пока не знаю</option>
+        </select>
+      </label>
+      <label class="cta-consent"><input type="checkbox" name="consent" required /><span>Я согласен(на) на <a href="soglasie-na-obrabotku-pdn.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+      <label class="cta-consent"><input type="checkbox" name="marketing" /><span>Хочу получать новости и акции HOT LAB (<a href="soglasie-na-rassylku.html" target="_blank" rel="noopener">согласие на рассылку</a>)</span></label>
+      <button type="submit" class="btn btn-solid">Жду звонка</button>
+    </form>
+    <p id="firstVisitStatus" class="popup-status" role="status"></p>
+    <a id="firstVisitTelegram" href="https://t.me/+79939254923" target="_blank" rel="noopener" hidden>Написать в Telegram</a>
+  </dialog>
+  <script src="script.min.js?v=8"></script>
 </body>
 </html>

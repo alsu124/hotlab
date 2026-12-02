@@ -56,6 +56,11 @@ if (fabStack) {
 (function () {
   const bar = document.createElement('div');
   bar.className = 'sticky-book';
+  if (document.getElementById('trialDialog')) {
+    bar.innerHTML = '<button type="button" class="btn btn-solid" data-open-trial>Записаться на пробную <span class="arrow" aria-hidden="true">→</span></button>';
+    document.body.appendChild(bar);
+    return;
+  }
   bar.innerHTML = '<a href="https://n1938413.yclients.com" target="_blank" rel="noopener" class="btn btn-solid">Записаться <span class="arrow">→</span></a>';
   bar.querySelector('a').addEventListener('click', () => {
     if (window.ym) { ym(111681952, 'reachGoal', 'click_zapisatsya'); ym(609504827, 'reachGoal', 'click_zapisatsya'); }
@@ -126,7 +131,7 @@ async function sendLead(payload) {
     body: JSON.stringify(payload)
   });
   const d = await r.json();
-  if (!d.ok) throw new Error('lead');
+  if (!r.ok || !d.ok) throw new Error('lead');
 }
 
 // ---- Contact form ----
@@ -146,6 +151,7 @@ form.addEventListener('submit', async (e) => {
 
   try {
     await sendLead({ name: name, phone: phone, marketing: !!marketing, source: 'form' });
+    if (document.getElementById('firstVisitForm')) trackFirstVisitGoal('first_visit_lead_success');
     statusEl.textContent = 'Спасибо, мы перезвоним!';
     form.reset();
   } catch (err) {
@@ -184,8 +190,99 @@ corpForm.addEventListener('submit', async (e) => {
 });
 }
 
-// ---- Всплывающая форма записи (через 10 сек на сайте) ----
+function trackFirstVisitGoal(goal) {
+  if (!window.ym || !localStorage.getItem('hlCookieConsent')) return;
+  ym(111681952, 'reachGoal', goal);
+  ym(609504827, 'reachGoal', goal);
+}
+
+// ---- Первый визит на главной ----
 (function () {
+  const trial = document.getElementById('trialDialog');
+  if (!trial) return;
+
+  const feedback = document.getElementById('feedbackDialog');
+  const choice = document.getElementById('trialChoice');
+  const leadForm = document.getElementById('firstVisitForm');
+  const hint = document.getElementById('trialHint');
+  const status = document.getElementById('firstVisitStatus');
+  const telegram = document.getElementById('firstVisitTelegram');
+  const submit = leadForm.querySelector('button[type="submit"]');
+  const bookingUrl = 'https://n1938413.yclients.ru/company/1708021/activity/select';
+  const instructions = {
+    'Холодная тренировка': 'В расписании групповых занятий откройте фильтр «Услуги» и выберите холодное направление, например «Пилатес Мат».',
+    'Горячая тренировка': 'В расписании групповых занятий откройте фильтр «Услуги» и выберите занятие с отметкой 36°.',
+    'Реформер': 'В расписании групповых занятий откройте фильтр «Услуги» и выберите «Pilates Reformer групповая тренировка».'
+  };
+
+  const trackBooking = () => {
+    trackFirstVisitGoal('first_visit_booking_click');
+    trackFirstVisitGoal('click_zapisatsya');
+  };
+
+  document.querySelectorAll('[data-open-trial]').forEach(button => {
+    button.addEventListener('click', () => trial.showModal());
+  });
+  document.querySelectorAll('[data-open-feedback]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (trial.open) {
+        leadForm.elements.format.value = choice.elements.format.value;
+        trial.close();
+      }
+      feedback.showModal();
+      trackFirstVisitGoal('first_visit_feedback_open');
+    });
+  });
+  document.querySelectorAll('[data-yclients-click]').forEach(link => link.addEventListener('click', trackBooking));
+  [trial, feedback].forEach(dialog => {
+    dialog.querySelector('[data-close-dialog]').addEventListener('click', () => dialog.close());
+  });
+
+  choice.addEventListener('change', () => {
+    hint.textContent = instructions[choice.elements.format.value];
+  });
+  choice.addEventListener('submit', event => {
+    event.preventDefault();
+    trackBooking();
+    window.location.assign(bookingUrl);
+  });
+
+  leadForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const name = leadForm.elements.name.value.trim();
+    const phone = leadForm.elements.phone.value.trim();
+    if (!name || phone.replace(/\D/g, '').length < 10) {
+      status.textContent = 'Укажите имя и телефон, чтобы мы смогли связаться с вами.';
+      return;
+    }
+
+    submit.disabled = true;
+    telegram.hidden = true;
+    status.textContent = 'Отправляем…';
+    try {
+      await sendLead({
+        name,
+        phone,
+        marketing: leadForm.elements.marketing.checked,
+        source: 'Главная — первый визит',
+        interest: leadForm.elements.format.value || 'Пока не знаю'
+      });
+      status.textContent = 'Спасибо! Администратор HOT LAB свяжется с вами и поможет выбрать тренировку.';
+      leadForm.reset();
+      trackFirstVisitGoal('first_visit_lead_success');
+    } catch (error) {
+      status.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram.';
+      telegram.hidden = false;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+
+// ---- Всплывающая форма на остальных страницах ----
+(function () {
+  if (document.getElementById('feedbackDialog')) return;
   if (sessionStorage.getItem('hlPopupShown')) return;
 
   setTimeout(() => {
