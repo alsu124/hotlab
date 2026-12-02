@@ -220,6 +220,16 @@ function trackFirstVisitGoal(goal) {
     trackFirstVisitGoal('click_zapisatsya');
   };
 
+  const openFeedback = () => {
+    feedback.showModal();
+    sessionStorage.setItem('hlPopupShown', '1');
+    trackFirstVisitGoal('first_visit_feedback_open');
+  };
+
+  setTimeout(() => {
+    if (!sessionStorage.getItem('hlPopupShown') && !trial.open && !feedback.open) openFeedback();
+  }, 10000);
+
   document.querySelectorAll('[data-open-trial]').forEach(button => {
     button.addEventListener('click', () => trial.showModal());
   });
@@ -229,8 +239,7 @@ function trackFirstVisitGoal(goal) {
         leadForm.elements.format.value = choice.elements.format.value;
         trial.close();
       }
-      feedback.showModal();
-      trackFirstVisitGoal('first_visit_feedback_open');
+      openFeedback();
     });
   });
   document.querySelectorAll('[data-yclients-click]').forEach(link => link.addEventListener('click', trackBooking));

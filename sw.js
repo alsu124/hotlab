@@ -1,7 +1,7 @@
-const CACHE_NAME = 'hotlab-v8';
+const CACHE_NAME = 'hotlab-v9';
 const PRECACHE = [
   '/styles.min.css?v=8',
-  '/script.min.js?v=8',
+  '/script.min.js?v=9',
   '/favicon.svg'
 ];
 
