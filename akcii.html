@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Акции и скидки HOT LAB — студентам, в день рождения, на продление</title>
-  <meta name="description" content="29 ноября 2026 года в честь Дня матери в HOT LAB в Казани можно бесплатно взять маму на свою тренировку. Другие акции и скидки студии на абонементы." />
+  <title>Акции HOT LAB в Казани — подарочные сертификаты и скидки</title>
+  <meta name="description" content="Подарочные сертификаты HOT LAB на пилатес и фитнес в Казани. До 31 декабря 2026 года — сертификат до 3 000 ₽ в подарок. Условия акции и скидки студии." />
   <link rel="canonical" href="https://hotlabstudio.ru/akcii.html" />
   <meta name="theme-color" content="#2a0a08" />
   <meta name="geo.region" content="RU-TA" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HOT LAB" />
   <meta property="og:title" content="Акции и скидки HOT LAB" />
-  <meta property="og:description" content="29 ноября 2026 года в честь Дня матери в HOT LAB в Казани можно бесплатно взять маму на свою тренировку. Другие акции и скидки студии на абонементы." />
+  <meta property="og:description" content="Подарочные сертификаты HOT LAB на пилатес и фитнес в Казани. До 31 декабря 2026 года — сертификат до 3 000 ₽ в подарок." />
   <meta property="og:url" content="https://hotlabstudio.ru/akcii.html" />
   <meta property="og:image" content="https://hotlabstudio.ru/assets/studio.jpg" />
   <meta property="og:locale" content="ru_RU" />
@@ -22,12 +22,39 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.min.css" />
+  <style>
+    .gift-promo { padding: clamp(24px, 4vw, 52px) 0; scroll-margin-top: 80px; }
+    .gift-promo-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(210px, 350px);
+      align-items: start;
+      gap: clamp(20px, 4vw, 52px);
+      padding: clamp(18px, 4vw, 48px);
+      border: 1px solid var(--line-light);
+      border-radius: 14px;
+      background: #faf5f0;
+    }
+    .gift-promo .section-title { margin: 0 0 16px; font-size: clamp(1.85rem, 3.5vw, 3rem); }
+    .gift-promo .page-text p { margin-bottom: 12px; }
+    .gift-promo .gift-promo-date { color: var(--bg-burgundy); font-size: .85rem; font-weight: 600; }
+    .gift-promo .gift-promo-tiers { margin: 10px 0 18px; border-top: 1px solid var(--line-light); }
+    .gift-promo .gift-promo-tiers li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line-light); }
+    .gift-promo .gift-promo-tiers li::before { content: none; }
+    .gift-promo .btn { text-align: center; justify-content: center; max-width: 100%; padding-inline: 16px; }
+    .gift-promo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 350px; }
+    .gift-promo-gallery a { display: block; border-radius: 8px; }
+    .gift-promo-gallery img { width: 100%; height: auto; border-radius: inherit; }
+    @media (max-width: 760px) {
+      .gift-promo-card { grid-template-columns: minmax(0, 1fr); }
+      .gift-promo-gallery { justify-self: center; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Акции и скидки HOT LAB",
-    "description": "Акции студии HOT LAB в Казани. 29 ноября 2026 года в честь Дня матери мама может бесплатно присоединиться к вашей тренировке.",
+    "description": "Акции студии HOT LAB в Казани. До 31 декабря 2026 года при покупке подарочных сертификатов на пилатес и фитнес можно получить дополнительный сертификат в подарок.",
     "url": "https://hotlabstudio.ru/akcii.html",
     "about": { "@id": "https://hotlabstudio.ru/#business" },
     "inLanguage": "ru-RU"
@@ -89,9 +116,39 @@
   <section class="page-hero hero-blur" style="--hero-bg:url('assets/studio.webp')">
     <div class="container" style="padding-bottom:60px">
       <p class="breadcrumb"><a href="/">Главная</a> → Акции</p>
-      <span class="eyebrow">Осень в HOT LAB</span>
+      <span class="eyebrow">Акции HOT LAB</span>
       <h1 class="display">Особенные условия для вас</h1>
-      <p class="lead">Тренируйтесь регулярно и пользуйтесь специальными предложениями HOT LAB этой осенью.</p>
+      <p class="lead">Подарочные сертификаты и специальные предложения студии HOT LAB в Казани.</p>
+    </div>
+  </section>
+
+  <section id="novogodnie-sertifikaty" class="page-block gift-promo" aria-labelledby="gift-promo-title">
+    <div class="container">
+      <article class="gift-promo-card">
+        <div class="page-text">
+          <p class="gift-promo-date">До <time datetime="2026-12-31">31 декабря 2026</time></p>
+          <h2 id="gift-promo-title" class="section-title">Подарочные сертификаты на пилатес и фитнес в Казани</h2>
+          <p>Ищете оригинальный подарок женщине на Новый год? Подарите не вещи, а эмоции, красоту движения и время для себя.</p>
+          <p>Подарочный сертификат HOT LAB — это возможность попробовать пилатес на реформерах, горячий пилатес, йогу, растяжку и другие направления нашей фитнес-студии.</p>
+          <p><strong>В декабре дарить особенно приятно</strong></p>
+          <ul class="gift-promo-tiers">
+            <li>При покупке на <strong>10&nbsp;000&nbsp;₽</strong> — сертификат на <strong>1&nbsp;000&nbsp;₽</strong> в подарок.</li>
+            <li>При покупке на <strong>15&nbsp;000&nbsp;₽</strong> — сертификат на <strong>2&nbsp;000&nbsp;₽</strong> в подарок.</li>
+            <li>При покупке на <strong>20&nbsp;000&nbsp;₽</strong> — сертификат на <strong>3&nbsp;000&nbsp;₽</strong> в подарок.</li>
+          </ul>
+          <p>Стоимость нескольких сертификатов суммируется.</p>
+          <p>Идеальный новогодний подарок для мамы, подруги, сестры, любимой женщины или коллеги.</p>
+          <a class="btn btn-solid-dark" href="podarochnyy-sertifikat.html">Оформить сертификат <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="gift-promo-gallery">
+          <a href="assets/gift-certificates-december-2026.jpg" aria-label="Открыть макет подарочных сертификатов HOT LAB крупнее">
+            <img src="assets/gift-certificates-december-2026.jpg" width="720" height="1280" decoding="async" alt="Подарочные сертификаты HOT LAB с бордовой иллюстрацией" />
+          </a>
+          <a href="assets/gift-certificate-bonuses-december-2026.jpg" aria-label="Открыть макет с условиями декабрьской акции крупнее">
+            <img src="assets/gift-certificate-bonuses-december-2026.jpg" width="720" height="1280" decoding="async" alt="Декабрьская акция HOT LAB с подарочными сертификатами на 1 000, 2 000 и 3 000 рублей" />
+          </a>
+        </div>
+      </article>
     </div>
   </section>
 
