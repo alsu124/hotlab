@@ -611,9 +611,12 @@ section{position:relative}
   .nav-link{font-size:.7rem;letter-spacing:.08em}
   .nav{margin-right:16px}
 }
-@media(max-width:960px){
+@media(max-width:1080px){
   .nav,.btn-header{display:none}
   .burger{display:flex}
+  .site-header .nav.open{display:flex;position:absolute;top:100%;left:0;width:100%;flex-direction:column;background:rgba(42,10,8,.96);padding:26px 32px;gap:22px;margin:0;border-bottom:1px solid var(--line-dark)}
+}
+@media(max-width:960px){
   .cards,.why-grid,.dir-grid{grid-template-columns:repeat(2,1fr)}
   .pricing-grid,.sp-top,.contact-tiles,.trial-grid,.hero-facts{grid-template-columns:1fr}
   .third-inner,.about-inner,.philosophy-inner,.directions-head{grid-template-columns:1fr;gap:40px}
@@ -622,7 +625,6 @@ section{position:relative}
   .contact-tiles{grid-template-columns:1fr 1fr}
   .schedule-panel{padding:36px 24px}
   .tt-panels{padding:28px 22px}
-  .site-header .nav.open{display:flex;position:absolute;top:100%;left:0;width:100%;flex-direction:column;background:rgba(42,10,8,.96);padding:26px 32px;gap:22px;margin:0;border-bottom:1px solid var(--line-dark)}
 }
 @media(max-width:560px){
   .container{padding:0 20px}

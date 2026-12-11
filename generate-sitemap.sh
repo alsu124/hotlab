@@ -1,5 +1,5 @@
 #!/bin/sh
-# Regenerates sitemap.xml from every indexable *.html page in the repo root.
+# Regenerates sitemap.xml from indexable pages, including clean article URLs.
 # Run after adding/removing a page, or let the sitemap-update GitHub Action do it on push.
 cd "$(dirname "$0")"
 
@@ -23,7 +23,8 @@ out="sitemap.xml"
 {
   echo '<?xml version="1.0" encoding="UTF-8"?>'
   echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-  for f in *.html; do
+  for f in *.html */index.html blog/*/index.html; do
+    [ -f "$f" ] || continue
     case "$f" in yandex_*) continue ;; esac
     # noindex-страницы (юридические, редиректы) в sitemap не попадают
     grep -q '<meta name="robots" content="noindex' "$f" && continue
